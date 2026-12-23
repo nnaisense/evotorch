@@ -1085,7 +1085,6 @@ def numpy_copy(x: Iterable, dtype: Optional[DType] = None) -> np.ndarray:
     return result
 
 
-@torch.jit.script
 def multiply_rows_by_scalars(multipliers: torch.Tensor, x: torch.Tensor) -> torch.Tensor:
     # Imagine the multipliers is:
     #     [m0 m1 m2]
@@ -1103,7 +1102,6 @@ def multiply_rows_by_scalars(multipliers: torch.Tensor, x: torch.Tensor) -> torc
     return (multipliers * x.T).T
 
 
-@torch.jit.script
 def rowwise_sum(x: torch.Tensor) -> torch.Tensor:
     # Apply a summation on the rows of the 2D tensor x,
     # and return a resulting row.
